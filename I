@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            margin: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #instagram {
+            display: none;
+            margin-top: 20px;
+        }
+
+        #instagram a {
+            color: white;
+            text-decoration: none;
+            background: #e1306c;
+            padding: 12px 20px;
+            border-radius: 8px;
+        }
+
+        #erro {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Digite a palavra-passe</h2>
+
+        <input
+            type="password"
+            id="senha"
+            placeholder="Palavra-passe"
+        >
+
+        <br>
+
+        <button onclick="verificarSenha()">
+            Entrar
+        </button>
+
+        <p id="erro"></p>
+
+        <div id="instagram">
+            <a
+                href="https://www.instagram.com/void.5375321?igsh=MTFpeHFlaGN5N3BocQ==&igsi=MTFpeHFlaGN5N3BocQ=="
+                target="_blank"
+            >
+                Instagram
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        function verificarSenha() {
+            const senha = document.getElementById("senha").value;
+            const instagram = document.getElementById("instagram");
+            const erro = document.getElementById("erro");
+
+            if (senha === "Ryu") {
+                instagram.style.display = "block";
+                erro.textContent = "";
+            } else {
+                instagram.style.display = "none";
+                erro.textContent = "Palavra-passe incorreta.";
+            }
+        }
+    </script>
+
+</body>
+</html>
